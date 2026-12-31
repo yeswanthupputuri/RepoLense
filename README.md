@@ -37,20 +37,20 @@ It combines static repository analysis with Gemini-powered explanations to provi
 ```mermaid
 flowchart TD
     U[User] --> UI[React Frontend]
-    UI --> API[Express API Server]
+    UI --> API[Express API]
 
     API --> GH[GitHub Repository Service]
-    API --> ZIP[ZIP Extraction Service]
+    API --> ZIP[ZIP Extraction]
 
-    GH --> DATA[Repository Files and Metadata]
+    GH --> DATA[Repository Files]
     ZIP --> DATA
 
     DATA --> DP[Dependency Parser]
-    DATA --> AI[Gemini AI Service]
+    DATA --> AI[Gemini AI]
     DATA --> SS[Security Scanner]
 
     DP --> GRAPH[Dependency Graph]
-    AI --> SUMMARY[Repository Overview and Architecture]
+    AI --> SUMMARY[Repo Overview ]
     SS --> REPORT[Security Report]
     OSV[OSV Vulnerability API] <--> SS
 
