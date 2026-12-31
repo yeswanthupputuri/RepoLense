@@ -1,0 +1,6 @@
+{
+  "name": "RepoLens",
+  "description": "Analyze any GitHub repository to explore its architecture diagram, tech stack, interactive file dependency graph, security findings, and structured PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
