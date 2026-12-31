@@ -2,7 +2,7 @@
 
 RepoLens is an AI-assisted code repository analysis application that helps developers understand an unfamiliar codebase. Enter a public GitHub repository URL or upload a ZIP archive to explore its project structure, architecture, dependencies, source files, and potential security issues.
 
-## 1. Project Overview and Purpose
+## 1. Overview and Purpose
 
 Understanding a new codebase can require manually exploring many files and tracing how components connect. RepoLens brings key repository information into one interactive workspace.
 
@@ -125,7 +125,7 @@ npm --version
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/<your-repository>.git
+git clone https://github.com/yeswanthupputuri/RepoLense.git
 cd <your-repository>
 ```
 
@@ -143,8 +143,7 @@ Create a `.env` file in the project root and add the required configuration:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
-APP_URL=http://localhost:3000
-GITHUB_TOKEN=
+GITHUB_TOKEN=your_Github_Token
 ```
 
 See the next section for details about each variable.
@@ -159,43 +158,6 @@ Open the application in your browser:
 
 ```text
 http://localhost:3000
-```
-
-### Step 5: Check the backend
-
-Open the following URL or run the command:
-
-```text
-http://localhost:3000/api/health
-```
-
-Or:
-
-```bash
-curl http://localhost:3000/api/health
-```
-
-A successful response is:
-
-```json
-{
-  "ok": true
-}
-```
-
-### Step 6: Build the application
-
-To check TypeScript and generate the production frontend build:
-
-```bash
-npm run lint
-npm run build
-```
-
-To start the integrated production server after building:
-
-```bash
-npm run start
 ```
 
 ## 7. Environment Variable Configuration
@@ -230,50 +192,6 @@ PORT=3000
 | `GET` | `/api/file` | Retrieves a repository file's content. |
 | `POST` | `/api/security-scan` | Runs or retrieves a security scan for an analyzed repository. |
 
-### Analyze a GitHub repository
-
-`POST /api/analyze`
-
-Example JSON body:
-
-```json
-{
-  "url": "https://github.com/owner/repository"
-}
-```
-
-An optional `forceRefresh` boolean can request a fresh analysis instead of using the cached result.
-
-### Analyze a ZIP archive
-
-`POST /api/analyze-zip`
-
-Send the ZIP file as the raw request body. Supported content types include `application/zip`, `application/x-zip-compressed`, and `application/octet-stream`. The upload limit is 25 MB.
-
-### Retrieve a file
-
-`GET /api/file`
-
-Query parameters:
-
-- `owner` – GitHub repository owner.
-- `repo` – repository name.
-- `branch` – branch name.
-- `path` – path to the file inside the repository.
-
-### Run a security scan
-
-`POST /api/security-scan`
-
-Example JSON body:
-
-```json
-{
-  "repoId": "owner/repository"
-}
-```
-
-An optional `forceRescan` boolean requests a new scan instead of returning a cached report. The repository must have been analyzed in the current backend process.
 
 ## 9. Security Scanning Explanation and Limitations
 
